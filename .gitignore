@@ -1,0 +1,13 @@
+# Arsip & backup lokal
+_archive_unused_assets/
+backup/
+WIP/
+
+# File desain mentah berukuran besar (Figma / Illustrator / PDF)
+90interior.*
+ARTBOARD*
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
