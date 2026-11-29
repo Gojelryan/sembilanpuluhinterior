@@ -32,7 +32,7 @@
   <!-- ======================== HERO & NAVBAR ======================== -->
   <header class="hero" id="home">
     <div class="hero__bg" aria-hidden="true">
-      <img src="assets/images/hero-bg.webp" alt="" class="hero__bg-img" />
+      <img src="assets/images/hero-bg.webp" alt="" class="hero__bg-img" fetchpriority="high" decoding="async" />
       <div class="hero__right-glow"></div>
     </div>
 
@@ -221,7 +221,7 @@
     <!-- ======================== ABOUT THE STUDIO ======================== -->
     <section class="about" id="about">
       <div class="about__bg" aria-hidden="true">
-        <img src="assets/images/about-bg.webp" alt="" loading="lazy" />
+        <img src="assets/images/about-bg.webp" alt="" loading="eager" decoding="async" />
         <div class="about__overlay"></div>
       </div>
 
@@ -260,7 +260,8 @@
           <img
             src="assets/images/about-luxury-3de725.webp"
             alt="Ruang tamu mewah karya Sembilan Puluh Interior"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
           />
         </div>
       </div>

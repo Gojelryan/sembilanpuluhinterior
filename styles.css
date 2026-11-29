@@ -661,6 +661,7 @@ ul {
   overflow: hidden;
   display: flex;
   align-items: center;
+  contain: layout paint;
 }
 
 .about__bg {
@@ -673,6 +674,7 @@ ul {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  will-change: transform;
 }
 
 .about__overlay {
@@ -936,19 +938,39 @@ ul {
   color: var(--color-ink);
 }
 
-/* Marquee: baris foto berjalan kanan → kiri, berhenti saat hover */
+/* Marquee: baris foto berjalan kanan → kiri tanpa berhenti */
 .gallery__mosaic {
   --gallery-gap: 26px;
   --gallery-scale: 1;
   position: relative;
   width: 100%;
   overflow: hidden;
+  contain: layout paint;
   display: flex;
   flex-direction: column;
   gap: var(--gallery-gap);
-  /* Fade halus di sisi kiri & kanan agar foto tidak tampak terpotong */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+/* Fade halus kiri & kanan pakai overlay gradient (jauh lebih ringan daripada mask-image) */
+.gallery__mosaic::before,
+.gallery__mosaic::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(48px, 7vw, 120px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gallery__mosaic::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-white) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.gallery__mosaic::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-white) 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .gallery__row {

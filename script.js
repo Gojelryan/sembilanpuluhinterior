@@ -8,8 +8,14 @@
       track.appendChild(clone);
     });
     track.querySelectorAll("img").forEach((img) => {
+      img.decoding = "async";
       img.loading = "eager";
     });
+  });
+
+  /* Pastikan semua gambar di halaman menggunakan async decode agar scroll tidak tersendat */
+  document.querySelectorAll("img").forEach((img) => {
+    if (!img.hasAttribute("decoding")) img.decoding = "async";
   });
 
   /* Hero GSAP Masked Slide-Up per-character animation + synced timeline */
@@ -20,6 +26,7 @@
 
   if (hasScrollTrigger) {
     window.gsap.registerPlugin(window.ScrollTrigger);
+    window.ScrollTrigger.config({ ignoreMobileResize: true });
   }
 
   if (heroTitle && typeof window.gsap !== "undefined" && !prefersReducedMotion) {
@@ -186,14 +193,15 @@
     const aboutDesc = aboutSection.querySelector(".about__desc");
     const aboutCta = aboutSection.querySelector(".about__text .btn");
 
-    // Depth Parallax pada background, pola geometris kiri, & foto showcase kanan mengikuti scroll
+    // Depth Parallax pada background, pola geometris kiri, & foto showcase kanan mengikuti scroll (GPU-only)
     if (aboutBgImg) {
       window.gsap.fromTo(
         aboutBgImg,
-        { yPercent: -15, scale: 1.32 },
+        { yPercent: -15, scale: 1.32, force3D: true },
         {
           yPercent: 15,
           scale: 1.32,
+          force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: aboutSection,
@@ -208,9 +216,10 @@
     if (aboutPattern) {
       window.gsap.fromTo(
         aboutPattern,
-        { y: -64 },
+        { y: -64, force3D: true },
         {
           y: 64,
+          force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: aboutSection,
@@ -225,9 +234,10 @@
     if (aboutMedia) {
       window.gsap.fromTo(
         aboutMedia,
-        { y: 36 },
+        { y: 32, force3D: true },
         {
-          y: -36,
+          y: -32,
+          force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: aboutSection,
@@ -239,11 +249,11 @@
       );
     }
 
-    // Entrance Timeline: Curtain Reveal foto kanan + staggered teks & checklist kiri
+    // Entrance Timeline (GPU-only transform + opacity, tanpa clipPath repaint)
     const aboutTl = window.gsap.timeline({
       scrollTrigger: {
         trigger: aboutSection,
-        start: "top 74%",
+        start: "top 78%",
         once: true,
       },
     });
@@ -251,13 +261,13 @@
     if (aboutMedia) {
       aboutTl.fromTo(
         aboutMedia,
-        { clipPath: "inset(14% 0% 14% 0% round 37px)", opacity: 0 },
+        { scale: 0.94, opacity: 0 },
         {
-          clipPath: "inset(0% 0% 0% 0% round 37px)",
+          scale: 1,
           opacity: 1,
-          duration: 1.15,
-          ease: "power4.out",
-          clearProps: "clipPath,opacity",
+          duration: 0.95,
+          ease: "power3.out",
+          clearProps: "opacity",
         },
         0
       );
@@ -266,10 +276,11 @@
     if (aboutMediaImg) {
       aboutTl.fromTo(
         aboutMediaImg,
-        { scale: 1.18 },
+        { scale: 1.14, force3D: true },
         {
           scale: 1,
-          duration: 1.35,
+          force3D: true,
+          duration: 1.15,
           ease: "power3.out",
           clearProps: "transform",
         },
