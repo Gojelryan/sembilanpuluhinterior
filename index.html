@@ -3,615 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sembilan Puluh Interior — Spesialis Interior Rumah</title>
-  <meta
-    name="description"
-    content="Sembilan Puluh Interior menghadirkan desain interior rumah berkarakter, custom furniture, build interior, dan konsultasi gratis di Makassar & Kendari. #Nyamandirumah"
-  />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sembilan Puluh Interior — Spesialis Interior Rumah" />
-  <meta
-    property="og:description"
-    content="Desain interior rumah berkarakter, custom furniture, build interior, dan konsultasi gratis di Makassar & Kendari. #Nyamandirumah"
-  />
-  <meta property="og:image" content="assets/images/hero-bg.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+  <title>Sembilan Puluh — Spesialis Interior Rumah | Segera Hadir</title>
+  <meta name="description" content="Website resmi Sembilan Puluh - Spesialis Interior Rumah sedang dalam tahap pengembangan dan pemeliharaan." />
+  <link rel="stylesheet" href="styles.css" />
 
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            taupe: {
+              50: '#FAF9F7',
+              100: '#F3F1ED',
+              200: '#E5E1D9',
+              300: '#CEC8BC',
+              400: '#A9A194',
+              500: '#8E8679',
+              600: '#726B5F',
+              700: '#59534A',
+              800: '#3D3933',
+              900: '#24211D',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .architectural-bg {
+      background-color: #FAF9F7;
+      background-image: 
+        radial-gradient(circle at 50% 38%, rgba(142, 134, 121, 0.08) 0%, rgba(250, 249, 247, 0) 62%),
+        linear-gradient(to right, rgba(142, 134, 121, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(142, 134, 121, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    .animation-delay-150 {
+      animation-delay: 150ms;
+    }
+    .animation-delay-300 {
+      animation-delay: 300ms;
+    }
+    .animation-delay-450 {
+      animation-delay: 450ms;
+    }
+  </style>
 </head>
-<body>
-  <!-- ======================== HERO & NAVBAR ======================== -->
-  <header class="hero" id="home">
-    <div class="hero__bg" aria-hidden="true">
-      <img src="assets/images/hero-bg.webp" alt="" class="hero__bg-img" />
-      <div class="hero__right-glow"></div>
+<body class="architectural-bg text-taupe-800 antialiased selection:bg-taupe-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+  <!-- Header Minimalis -->
+  <header class="w-full px-6 sm:px-12 pt-8 flex items-center justify-center text-xs tracking-[0.2em] uppercase text-taupe-500">
+    <div class="flex items-center justify-center gap-2.5">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-taupe-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-taupe-500"></span>
+      </span>
+      <span class="font-medium">Work In Progress</span>
     </div>
-
-    <div class="hero__corner-pattern" aria-hidden="true">
-      <img src="assets/icons/cap-build.png" alt="" />
-      <img src="assets/icons/cap-build.png" alt="" />
-    </div>
-
-    <nav class="navbar" aria-label="Navigasi Utama">
-      <div class="navbar__inner">
-        <a href="index.html" class="navbar__brand" aria-label="Sembilan Puluh Interior Beranda">
-          <img
-            src="assets/images/logo-nav.png"
-            alt="Sembilan Puluh Interior"
-            class="navbar__logo navbar__logo--light"
-            width="255"
-            height="48"
-          />
-          <img
-            src="assets/images/logo-gelap.png"
-            alt=""
-            aria-hidden="true"
-            class="navbar__logo navbar__logo--dark"
-            width="255"
-            height="48"
-          />
-        </a>
-
-        <ul class="navbar__links" id="navLinks">
-          <li><a href="#home" class="navbar__link is-active">Beranda</a></li>
-          <li><a href="#layanan" class="navbar__link">Layanan</a></li>
-          <li><a href="#about" class="navbar__link">Tentang</a></li>
-          <li><a href="gallery.html" class="navbar__link">Gallery</a></li>
-          <li><a href="konsultasi.html" class="navbar__link">Konsultasi</a></li>
-          <li class="navbar__mobile-cta">
-            <a href="#contact" class="btn btn--gold-sm">Hubungi Kami</a>
-          </li>
-        </ul>
-
-        <a href="#contact" class="btn btn--gold-sm navbar__cta">Hubungi Kami</a>
-
-        <button
-          type="button"
-          class="navbar__toggle"
-          id="navToggle"
-          aria-label="Buka menu navigasi"
-          aria-expanded="false"
-          aria-controls="navLinks"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
-
-    <div class="hero__container">
-      <div class="hero__content">
-        <h1 class="hero__title">
-          The Art of Stunning<br />
-          Interior Design
-        </h1>
-      </div>
-
-      <div class="hero__bottom-row">
-        <div class="hero__actions">
-          <a href="gallery.html" class="btn btn--white">Katalog</a>
-          <a href="konsultasi.html" class="btn btn--gold-arrow">
-            <span>Konsultasi</span>
-            <img src="assets/icons/arrow-btn-white.svg" alt="" class="btn__arrow" width="35" height="35" />
-          </a>
-        </div>
-
-        <div class="hero__cards">
-          <div class="hero-stat">
-            <div class="hero-stat__top">
-              <span class="hero-stat__number" data-count-to="500" data-count-prefix="+">+0</span>
-              <p class="hero-stat__label">Project Interior sukses kami kerjakan</p>
-            </div>
-            <p class="hero-stat__meta">
-              Design Project<br />
-              3D Visualisation
-            </p>
-          </div>
-
-          <div class="hero-preview">
-            <img
-              src="assets/images/hero-card.webp"
-              alt="Showcase desain kamar tidur dan lemari custom Sembilan Puluh Interior"
-              loading="eager"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <a href="#layanan" class="hero__scroll" aria-label="Gulir ke bagian layanan">
-      <img src="assets/icons/scroll-down.svg" alt="" width="38" height="38" />
-    </a>
   </header>
 
-  <main>
-    <!-- ======================== STUDIO CAPABILITIES ======================== -->
-    <section class="capabilities" id="layanan">
-      <div class="capabilities__header reveal">
-        <h2 class="capabilities__title">
-          Pengalaman <span class="text-gold-mid">Seni Interior</span><br />
-          Rumah <span class="text-gold-mid">Berkarakter</span>
-        </h2>
-        <p class="capabilities__subtitle">
-          Kami tumbuh dari semangat menghadirkan Desain yang berkarakter, Fungsional, dan Penuh Cerita, dikerjakan Tim Profesional dan Berpengalaman.
-        </p>
+  <!-- Konten Utama: Logo di Tengah -->
+  <main class="flex-1 flex flex-col items-center justify-center px-6 py-16 text-center max-w-2xl mx-auto w-full">
+    
+    <!-- Container Logo Utama -->
+    <div class="opacity-0 animate-fade-in-up mb-10 sm:mb-12">
+      <div class="inline-flex items-center justify-center p-4 sm:p-6">
+        <img 
+          src="assets/logo-sembilan-puluh.png" 
+          alt="Sembilan Puluh - Spesialis Interior Rumah" 
+          class="w-full max-w-[290px] sm:max-w-[380px] md:max-w-[430px] h-auto object-contain select-none drop-shadow-[0_10px_25px_rgba(114,107,95,0.08)]"
+        />
       </div>
-
-      <div class="capabilities__grid">
-        <article class="capability-card">
-          <div class="capability-card__head">
-            <h3 class="capability-card__title">Desain<br />Interior</h3>
-            <img
-              src="assets/icons/cap-desain.png"
-              alt=""
-              class="capability-card__icon"
-              width="35"
-              height="35"
-              loading="lazy"
-            />
-          </div>
-          <p class="capability-card__desc">
-            Dari konsep sederhana hingga detail terkecil, kami merancang desain interior rumah yang memukau, nyaman, dan penuh karakter.
-          </p>
-        </article>
-
-        <article class="capability-card">
-          <div class="capability-card__head">
-            <h3 class="capability-card__title">Custom<br />Interior</h3>
-            <img
-              src="assets/icons/cap-custom.png"
-              alt=""
-              class="capability-card__icon"
-              width="35"
-              height="35"
-              loading="lazy"
-            />
-          </div>
-          <p class="capability-card__desc">
-            Merancang furnitur dan penataan ruang secara khusus agar selaras dengan keinginan, fungsi ruang, serta kepribadian Anda.
-          </p>
-        </article>
-
-        <article class="capability-card">
-          <div class="capability-card__head">
-            <h3 class="capability-card__title">Build<br />Interior</h3>
-            <img
-              src="assets/icons/cap-build.png"
-              alt=""
-              class="capability-card__icon"
-              width="35"
-              height="35"
-              loading="lazy"
-            />
-          </div>
-          <p class="capability-card__desc">
-            Proses produksi hingga <em>finishing</em> ditangani secara terstruktur dan transparan untuk memastikan hasil yang rapi, tahan lama, dan tepat jadwal
-          </p>
-        </article>
-
-        <article class="capability-card">
-          <div class="capability-card__head">
-            <h3 class="capability-card__title">Konsultasi<br />Interior</h3>
-            <img
-              src="assets/icons/cap-konsultasi.png"
-              alt=""
-              class="capability-card__icon"
-              width="35"
-              height="35"
-              loading="lazy"
-            />
-          </div>
-          <p class="capability-card__desc">
-            Nikmati layanan konsultasi gratis bersama tim ahli kami untuk mendapatkan solusi desain terbaik dan pemilihan material yang pas.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ======================== ABOUT THE STUDIO ======================== -->
-    <section class="about" id="about">
-      <div class="about__bg" aria-hidden="true">
-        <img src="assets/images/about-bg.webp" alt="" loading="lazy" />
-        <div class="about__overlay"></div>
-      </div>
-
-      <div class="about__side-pattern" aria-hidden="true">
-        <img src="assets/icons/cap-build.png" alt="" loading="lazy" />
-        <img src="assets/icons/cap-build.png" alt="" loading="lazy" />
-        <img src="assets/icons/cap-build.png" alt="" loading="lazy" />
-        <img src="assets/icons/cap-build.png" alt="" loading="lazy" />
-      </div>
-
-      <div class="about__inner">
-        <div class="about__text">
-          <h2 class="about__title">
-            Ruang yang menginspirasi,
-            <span class="text-gold-mid">Design yang menghidupkan</span>
-          </h2>
-
-          <ul class="about__checks">
-            <li><span aria-hidden="true">✓</span> Material Berkualitas</li>
-            <li><span aria-hidden="true">✓</span> Bebas Revisi Desain</li>
-            <li><span aria-hidden="true">✓</span> Elegan &amp; Presisi</li>
-            <li><span aria-hidden="true">✓</span> Spesialis Interior Rumah</li>
-          </ul>
-
-          <p class="about__desc">
-            Baik untuk Hunian Pribadi, Kantor, maupun ruang komersial, kami berdedikasi mewujudkan impian Anda menjadi nyata.
-          </p>
-
-          <a href="konsultasi.html" class="btn btn--gold-arrow">
-            <span>Konsultasi</span>
-            <img src="assets/icons/arrow-btn-white.svg" alt="" class="btn__arrow" width="35" height="35" />
-          </a>
-        </div>
-
-        <div class="about__media">
-          <img
-            src="assets/images/about-luxury-3de725.webp"
-            alt="Ruang tamu mewah karya Sembilan Puluh Interior"
-            loading="lazy"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================== ALUR KERJA ======================== -->
-    <section class="workflow" id="alur-kerja">
-      <img
-        src="assets/images/decor-15.png"
-        alt=""
-        class="workflow__decor"
-        aria-hidden="true"
-        loading="lazy"
-      />
-
-      <div class="workflow__inner">
-        <div class="workflow__header">
-          <h2 class="workflow__title">
-            Alur Kerja <span class="text-gold-mid">Sembilanpuluh Interior</span> untuk Hasil Maksimal
-          </h2>
-        </div>
-
-        <div class="workflow__steps">
-          <article class="workflow-card workflow-card--1">
-            <div class="workflow-card__img-wrap">
-              <img
-                src="assets/images/workflow-1.webp"
-                alt="Survey dan konsultasi interior bersama klien"
-                loading="lazy"
-              />
-            </div>
-            <div class="workflow-card__body">
-              <h3 class="workflow-card__title">Survey &amp; Konsultasi</h3>
-              <p class="workflow-card__desc">
-                Kami memulai dengan memahami visi, kebutuhan ruang, serta melakukan pengukuran detail di lokasi agar perencanaan berjalan akurat.
-              </p>
-            </div>
-            <span class="workflow-card__num" aria-hidden="true">01</span>
-          </article>
-
-          <article class="workflow-card workflow-card--2">
-            <div class="workflow-card__img-wrap">
-              <img
-                src="assets/images/workflow-2.webp"
-                alt="Penyusunan konsep tata ruang dan desain 3D"
-                loading="lazy"
-              />
-            </div>
-            <div class="workflow-card__body">
-              <h3 class="workflow-card__title">Konsep &amp; Desain</h3>
-              <p class="workflow-card__desc">
-                Tim desainer kami menyusun konsep tata ruang, pemilihan material terbaik, hingga visualisasi 3D yang selaras dengan gaya Anda.
-              </p>
-            </div>
-            <span class="workflow-card__num" aria-hidden="true">02</span>
-          </article>
-
-          <article class="workflow-card workflow-card--3">
-            <div class="workflow-card__img-wrap">
-              <img
-                src="assets/images/workflow-3.webp"
-                alt="Proses produksi furnitur di workshop"
-                loading="lazy"
-              />
-            </div>
-            <div class="workflow-card__body">
-              <h3 class="workflow-card__title">Proses Produksi</h3>
-              <p class="workflow-card__desc">
-                Dikerjakan langsung di <em>workshop</em> oleh tenaga ahli berpengalaman dengan pengawasan ketat dan jadwal pengerjaan yang terencana.
-              </p>
-            </div>
-            <span class="workflow-card__num" aria-hidden="true">03</span>
-          </article>
-
-          <article class="workflow-card workflow-card--4">
-            <div class="workflow-card__img-wrap">
-              <img
-                src="assets/images/workflow-4.webp"
-                alt="Finishing instalasi dan serah terima proyek interior"
-                loading="lazy"
-              />
-            </div>
-            <div class="workflow-card__body">
-              <h3 class="workflow-card__title">Finishing &amp; Serah Terima</h3>
-              <p class="workflow-card__desc">
-                Tahap instalasi dan penyempurnaan akhir di lokasi. Kami memeriksa setiap detail untuk memastikan hasil rapi sebelum serah terima.
-              </p>
-            </div>
-            <span class="workflow-card__num" aria-hidden="true">04</span>
-          </article>
-        </div>
-
-        <div class="workflow__footer">
-          <p class="workflow__subtitle">
-            Proses Kerja Kami Terstruktur dan Transparan untuk Merancang, Menyempurnakan, dan Mewujudkan Impian Anda.
-          </p>
-          <span class="workflow__divider" aria-hidden="true"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================== INSPIRASI RUANG / PORTOFOLIO ======================== -->
-    <section class="gallery" id="portofolio">
-      <div class="gallery__header reveal">
-        <h2 class="gallery__title">
-          Inspirasi Ruang<br />
-          <span class="text-gold-light">#Nyamandirumah</span>
-        </h2>
-      </div>
-
-      <div class="gallery__mosaic">
-        <div class="gallery__row gallery__row--top">
-          <div class="gallery__track">
-            <button type="button" class="gallery__item gallery__item--1" data-lightbox="assets/images/gallery-1-547579.webp" data-caption="Desain Ruang Tamu & Wall Moulding">
-              <img src="assets/images/gallery-1-547579.webp" alt="Desain Ruang Tamu dan Wall Moulding" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--2" data-lightbox="assets/images/gallery-2.webp" data-caption="Kitchen Set Modern Minimalis">
-              <img src="assets/images/gallery-2.webp" alt="Kitchen Set Modern Minimalis" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--3" data-lightbox="assets/images/gallery-3.webp" data-caption="Backdrop TV & Ruang Keluarga Elegan">
-              <img src="assets/images/gallery-3.webp" alt="Backdrop TV dan Ruang Keluarga Elegan" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--4" data-lightbox="assets/images/gallery-4-7c58c5.webp" data-caption="Kamar Mandi & Vanity Custom">
-              <img src="assets/images/gallery-4-7c58c5.webp" alt="Kamar Mandi dan Vanity Custom" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--1" data-lightbox="assets/images/ruangtamu/ruangtamu (1).webp" data-caption="Ruang Tamu Modern Hangat">
-              <img src="assets/images/ruangtamu/ruangtamu (1).webp" alt="Ruang Tamu Modern Hangat" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--2" data-lightbox="assets/images/ruangkeluarga/ruangkeluarga (1).webp" data-caption="Ruang Keluarga Minimalis Elegan">
-              <img src="assets/images/ruangkeluarga/ruangkeluarga (1).webp" alt="Ruang Keluarga Minimalis Elegan" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--3" data-lightbox="assets/images/kamartidur/kamartidur (1).webp" data-caption="Kamar Tidur Utama Custom">
-              <img src="assets/images/kamartidur/kamartidur (1).webp" alt="Kamar Tidur Utama Custom" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--4" data-lightbox="assets/images/custom/custom (5).webp" data-caption="Furnitur Custom & Penataan Ruang">
-              <img src="assets/images/custom/custom (5).webp" alt="Furnitur Custom dan Penataan Ruang" loading="lazy" />
-            </button>
-          </div>
-        </div>
-
-        <div class="gallery__row gallery__row--bottom">
-          <div class="gallery__track">
-            <button type="button" class="gallery__item gallery__item--5" data-lightbox="assets/images/gallery-5-7d416b.webp" data-caption="Dapur Bersih & Kabinet Custom">
-              <img src="assets/images/gallery-5-7d416b.webp" alt="Dapur Bersih dan Kabinet Custom" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--6" data-lightbox="assets/images/gallery-6.webp" data-caption="Ruang Makan & Pantry Klasik Modern">
-              <img src="assets/images/gallery-6.webp" alt="Ruang Makan dan Pantry Klasik Modern" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--7" data-lightbox="assets/images/gallery-7.webp" data-caption="Mushola Rumah Custom">
-              <img src="assets/images/gallery-7.webp" alt="Mushola Rumah Custom" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--8" data-lightbox="assets/images/gallery-8.webp" data-caption="Tangga & Railing Interior Modern">
-              <img src="assets/images/gallery-8.webp" alt="Tangga dan Railing Interior Modern" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--5" data-lightbox="assets/images/ruangtamu/ruangtamu (2).webp" data-caption="Ruang Tamu Kontemporer">
-              <img src="assets/images/ruangtamu/ruangtamu (2).webp" alt="Ruang Tamu Kontemporer" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--6" data-lightbox="assets/images/ruangkeluarga/ruangkeluarga (2).webp" data-caption="Living Room & Wall Paneling">
-              <img src="assets/images/ruangkeluarga/ruangkeluarga (2).webp" alt="Living Room dan Wall Paneling" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--7" data-lightbox="assets/images/kamartidur/kamartidur (2).webp" data-caption="Kamar Tidur Nyaman & Estetik">
-              <img src="assets/images/kamartidur/kamartidur (2).webp" alt="Kamar Tidur Nyaman dan Estetik" loading="lazy" />
-            </button>
-            <button type="button" class="gallery__item gallery__item--8" data-lightbox="assets/images/kamartidur/kamartidur (3).webp" data-caption="Desain Kamar Tidur & Wardrobe">
-              <img src="assets/images/kamartidur/kamartidur (3).webp" alt="Desain Kamar Tidur dan Wardrobe" loading="lazy" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="gallery__cta-wrap reveal">
-        <a href="gallery.html" class="btn btn--outline-muted">
-          <span>Katalog</span>
-          <img src="assets/icons/arrow-btn.svg" alt="" class="btn__arrow" width="35" height="35" />
-        </a>
-      </div>
-    </section>
-
-    <!-- ======================== CLIENT GUARANTEE BANNER + PATTERN ======================== -->
-    <section class="guarantee" id="keunggulan">
-      <div class="guarantee__pattern" aria-hidden="true"></div>
-
-      <div class="guarantee__card reveal">
-        <div class="guarantee__bg" aria-hidden="true">
-          <img src="assets/images/guarantee-bg-4a91d0.webp" alt="" loading="lazy" />
-          <div class="guarantee__overlay"></div>
-        </div>
-
-        <div class="guarantee__grid">
-          <div class="guarantee__left">
-            <h2 class="guarantee__title">
-              <span class="text-gold-light">Menjamin</span> Kepuasan<br />
-              <span class="text-gold-light">Klien</span> dengan
-            </h2>
-            <p class="guarantee__subtitle">
-              Menghadirkan sentuhan Estetika dan Fungsionalitas di setiap sudut Hunian agar terasa lebih
-              <strong class="text-gold-light">#Nyamandirumah.</strong>
-            </p>
-            <a href="konsultasi.html" class="btn btn--outline-white">
-              <span>Konsultasi</span>
-              <img src="assets/icons/arrow-btn.svg" alt="" class="btn__arrow" width="35" height="35" />
-            </a>
-          </div>
-
-          <ul class="guarantee__points">
-            <li>Material yang sesuai Fungsi, Durabilitas &amp; Estetika</li>
-            <li>Transparansi anggaran di setiap tahap Proyek</li>
-            <li>Jadwal pengerjaan yang terencana dan terstruktur</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================== AREA INTERIOR (CENTERED) ======================== -->
-    <section class="areas" id="area-interior">
-      <div class="areas__inner reveal">
-        <h2 class="areas__title">
-          <span class="text-gold-light">Area</span> Interior <span class="text-gold-light">yang</span><br />
-          Kami <span class="text-gold-light">Kerjakan</span>
-        </h2>
-        <p class="areas__subtitle">
-          Solusi Desain, Custom Furniture, dan pengerjaan Interior menyeluruh untuk setiap Ruangan di Rumah Anda.
-        </p>
-
-        <div class="areas__icons" role="list">
-          <a href="gallery.html?tab=kitchenset" class="area-item" role="listitem">
-            <span class="area-item__circle">
-              <img src="assets/icons/area-kitchen.svg" alt="" width="48" height="48" loading="lazy" />
-            </span>
-            <span class="area-item__label">Kitchen Set</span>
-          </a>
-
-          <a href="gallery.html?tab=ruangtamu" class="area-item" role="listitem">
-            <span class="area-item__circle">
-              <img src="assets/icons/area-living.svg" alt="" width="54" height="48" loading="lazy" />
-            </span>
-            <span class="area-item__label">Ruang Tamu</span>
-          </a>
-
-          <a href="gallery.html?tab=ruangkeluarga" class="area-item" role="listitem">
-            <span class="area-item__circle">
-              <img src="assets/icons/area-family.svg" alt="" width="54" height="42" loading="lazy" />
-            </span>
-            <span class="area-item__label">Ruang Keluarga</span>
-          </a>
-
-          <a href="gallery.html?tab=kamartidur" class="area-item" role="listitem">
-            <span class="area-item__circle">
-              <img src="assets/icons/area-bedroom.svg" alt="" width="54" height="40" loading="lazy" />
-            </span>
-            <span class="area-item__label">Kamar Tidur</span>
-          </a>
-
-          <a href="gallery.html?tab=custom" class="area-item" role="listitem">
-            <span class="area-item__circle">
-              <img src="assets/icons/area-custom.svg" alt="" width="42" height="54" loading="lazy" />
-            </span>
-            <span class="area-item__label">Custom Lainnya</span>
-          </a>
-        </div>
-
-        <div class="areas__actions">
-          <a href="gallery.html" class="btn btn--gold">Katalog</a>
-          <a href="konsultasi.html" class="btn btn--outline-dark">
-            <span>Konsultasi</span>
-            <img src="assets/icons/arrow-btn.svg" alt="" class="btn__arrow" width="35" height="35" />
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ======================== FOOTER ======================== -->
-  <footer class="footer" id="contact">
-    <div class="footer__bg" aria-hidden="true">
-      <img src="assets/images/footer-bg.webp" alt="" loading="lazy" />
-      <div class="footer__overlay"></div>
     </div>
 
-    <img
-      src="assets/images/decor-16.png"
-      alt=""
-      class="footer__decor"
-      aria-hidden="true"
-      loading="lazy"
-    />
+    <!-- Divider Halus -->
+    <div class="opacity-0 animate-fade-in-up animation-delay-150 w-16 h-[1px] bg-taupe-300 mb-8"></div>
 
-    <div class="footer__container">
-      <h2 class="footer__headline">
-        Dapatkan Inspirasi <span class="text-gold-light">#Nyamandirumah</span> Anda
-      </h2>
+    <!-- Pesan Status Maintenance / WIP -->
+    <div class="opacity-0 animate-fade-in-up animation-delay-300 space-y-4">
+      <p class="text-xs sm:text-sm font-medium tracking-[0.25em] uppercase text-taupe-500">
+        Website Sedang Dalam Pengembangan
+      </p>
+      <p class="text-sm sm:text-base text-taupe-600 font-light leading-relaxed max-w-lg mx-auto pt-1">
+        Kami sedang menyempurnakan pengalaman menjelajahi Portofolio Desain, Custom Interior, dan layanan konsultasi kami. Situs akan segera kembali dapat diakses.
+      </p>
+    </div>
 
-      <div class="footer__main">
-        <div class="footer__brand">
-          <img
-            src="assets/images/logo-footer.png"
-            alt="Sembilan Puluh Interior"
-            class="footer__logo"
-            width="290"
-            height="55"
-            loading="lazy"
-          />
-          <p class="footer__tagline">Spesialis Interior Rumah</p>
-          <address class="footer__address">
-            Jl. Ahmad Yani, No. 1 Makassar<br />
-            Jl. Antero Hamra Kompleks Ruko River, Kendari
-          </address>
-          <div class="footer__phones">
-            <a href="https://wa.me/6281146601090" target="_blank" rel="noopener noreferrer">
-              Admin Makassar (+62 811-4660-1090)
-            </a>
-            <a href="https://wa.me/628114588090" target="_blank" rel="noopener noreferrer">
-              Admin Kendari (+62 811-4588-090)
-            </a>
-          </div>
-          <a href="mailto:90interior@gmail.com" class="footer__email">90interior@gmail.com</a>
-        </div>
+    <!-- Progress Bar Minimalis -->
+    <div class="opacity-0 animate-fade-in-up animation-delay-450 w-full max-w-sm mt-10">
+      <div class="flex justify-between text-xs tracking-wider uppercase text-taupe-400 mb-3">
+        <span>Pembaruan Sistem</span>
+        <span>95%</span>
+      </div>
+      <div class="progress-track w-full h-2 bg-taupe-200 rounded-full overflow-hidden" role="progressbar" aria-label="Progres pembaruan sistem" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
+        <div class="progress-fill h-full w-[95%] rounded-full"></div>
+      </div>
+    </div>
 
-        <div class="footer__right">
-          <nav class="footer__nav" aria-label="Navigasi Footer">
-            <a href="#home">beranda</a>
-            <a href="#layanan">layanan</a>
-            <a href="#about">tentang</a>
-            <a href="gallery.html">portofolio</a>
-          </nav>
+  </main>
 
-          <p class="footer__note">
-            Tumbuh dari semangat untuk menghadirkan Desain yang Berkarakter, Fungsional, dan penuh cerita.
-          </p>
-
-          <p class="footer__copyright">
-            © Copyright 2026 Sembilan Puluh Interior. All rights reserved.
-          </p>
-        </div>
+  <!-- Footer Minimalis -->
+  <footer class="w-full px-6 sm:px-12 pb-8 pt-4">
+    <div class="max-w-5xl mx-auto border-t border-taupe-200/70 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-taupe-500">
+      <p>&copy; <span id="year"></span> Sembilan Puluh Interior — Spesialis Interior Rumah.</p>
+      <div class="flex items-center gap-6">
+        <a href="mailto:halo@sembilanpuluh.id" class="hover:text-taupe-800 transition-colors">
+          Hubungi Kami
+        </a>
+        <span class="text-taupe-300">&bull;</span>
+        <a href="https://wa.me/6280000000000" target="_blank" rel="noopener noreferrer" class="hover:text-taupe-800 transition-colors">
+          Konsultasi WhatsApp
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- ======================== GALLERY LIGHTBOX MODAL ======================== -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto portofolio" hidden>
-    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Tutup pratinjau">&times;</button>
-    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Foto sebelumnya">&#8249;</button>
-    <figure class="lightbox__figure">
-      <img src="" alt="" class="lightbox__img" id="lightboxImg" />
-      <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
-    </figure>
-    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Foto berikutnya">&#8250;</button>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
