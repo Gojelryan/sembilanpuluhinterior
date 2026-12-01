@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konsultasi Desain Interior — Sembilan Puluh Interior</title>
+  <meta name="description"
+    content="Jadwalkan konsultasi gratis desain interior rumah, custom furniture, dan build interior bersama tim Sembilan Puluh Interior Makassar & Kendari." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Konsultasi Desain Interior — Sembilan Puluh Interior" />
+  <meta property="og:description"
+    content="Jadwalkan konsultasi gratis desain interior rumah, custom furniture, dan build interior bersama tim Sembilan Puluh Interior Makassar & Kendari." />
+  <meta property="og:image" content="assets/images/hero-bg.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="page-gallery">
+  <!-- ======================== NAVBAR ======================== -->
+  <nav class="navbar" aria-label="Navigasi Utama">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="Sembilan Puluh Interior Beranda">
+        <img src="assets/images/logo-nav.png" alt="Sembilan Puluh Interior" class="navbar__logo navbar__logo--light"
+          width="255" height="48" />
+        <img src="assets/images/logo-gelap.png" alt="" aria-hidden="true" class="navbar__logo navbar__logo--dark"
+          width="255" height="48" />
+      </a>
+
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html" class="navbar__link">Beranda</a></li>
+        <li><a href="index.html#layanan" class="navbar__link">Layanan</a></li>
+        <li><a href="index.html#about" class="navbar__link">Tentang</a></li>
+        <li><a href="gallery.html" class="navbar__link">Gallery</a></li>
+        <li><a href="konsultasi.html" class="navbar__link is-active">Konsultasi</a></li>
+        <li class="navbar__mobile-cta">
+          <a href="#contact" class="btn btn--gold-sm">Hubungi Kami</a>
+        </li>
+      </ul>
+
+      <a href="#contact" class="btn btn--gold-sm navbar__cta">Hubungi Kami</a>
+
+      <button type="button" class="navbar__toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false"
+        aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================== CONSULTATION 2-COLUMN LAYOUT ======================== -->
+  <main class="consult-page">
+    <img src="assets/images/decor-15.png" alt="" class="gallery-page__decor gallery-page__decor--right"
+      aria-hidden="true" />
+    <img src="assets/images/decor-15.png" alt="" class="gallery-page__decor gallery-page__decor--left"
+      aria-hidden="true" />
+
+    <section class="consult-page__inner">
+      <header class="consult-page__header">
+        <span class="consult-page__eyebrow">Konsultasi Gratis</span>
+        <h1 class="consult-page__title">
+          Wujudkan Ruang <span class="text-gold-accent">Impian</span>
+          Bersama <span class="text-gold-accent">Tim Kami</span>
+        </h1>
+        <p class="consult-page__subtitle">
+          Pilih lokasi kantor terdekat dan lengkapi formulir konsultasi untuk mulai merancang hunian
+          <strong class="text-gold-mid">#Nyamandirumah</strong> Anda.
+        </p>
+      </header>
+
+      <div class="consult-layout">
+        <!-- ======================== KOLOM KIRI: LOKASI & KONTAK ======================== -->
+        <aside class="consult-sidebar" aria-label="Lokasi Kantor dan Kontak">
+          <div class="office-tabs" role="tablist" aria-label="Pilihan Kantor">
+            <button type="button" class="office-tab is-active" role="tab" aria-selected="true" data-office="makassar">
+              Kantor Makassar
+            </button>
+            <button type="button" class="office-tab" role="tab" aria-selected="false" data-office="kendari">
+              Kantor Kendari
+            </button>
+          </div>
+
+          <div class="office-card">
+            <div class="office-map">
+              <iframe id="officeMapFrame" title="Peta Lokasi Kantor Sembilan Puluh Interior"
+                src="https://maps.google.com/maps?q=Jl.%20Ahmad%20Yani%20No.%201%20Makassar&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+
+            <div class="office-info">
+              <p class="office-info__label" id="officeLabel">KETERANGAN LOKASI — KANTOR MAKASSAR</p>
+              <p class="office-info__address" id="officeAddress">Jl. Ahmad Yani, No. 1 Makassar</p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Ahmad+Yani+No.+1+Makassar" target="_blank"
+                rel="noopener noreferrer" class="office-info__link" id="officeMapLink">
+                Buka di Google Maps ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="contact-box__row">
+              <span class="contact-box__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                  <path d="M3.5 7l8.5 6 8.5-6"></path>
+                </svg>
+              </span>
+              <div class="contact-box__body">
+                <p class="contact-box__label">EMAIL</p>
+                <a href="mailto:90interior@gmail.com" class="contact-box__value">90interior@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-box__row">
+              <span class="contact-box__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <div class="contact-box__body">
+                <p class="contact-box__label">TELEPON / WHATSAPP</p>
+                <a href="https://wa.me/6281146601090" target="_blank" rel="noopener noreferrer" class="contact-box__value"
+                  id="officePhoneLink">
+                  Admin Makassar (+62 811-4660-1090)
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-box__row">
+              <span class="contact-box__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+              </span>
+              <div class="contact-box__body">
+                <p class="contact-box__label">KETERANGAN TAMBAHAN</p>
+                <p class="contact-box__desc">
+                  Layanan konsultasi desain gratis &amp; penjadwalan survey lokasi tersedia Senin – Sabtu, pukul 09.00 –
+                  17.00 WITA.
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ======================== KOLOM KANAN: FORMULIR KONSULTASI ======================== -->
+        <div class="consult-card">
+          <div class="consult-card__head">
+            <h2 class="consult-card__title">FORMULIR KONSULTASI</h2>
+            <p class="consult-card__desc">
+              Lengkapi data di bawah ini, lalu kirim langsung ke tim desainer <strong id="officeTargetLabel">Kantor
+                Makassar</strong>.
+            </p>
+          </div>
+
+          <form id="consultForm" class="consult-form" novalidate>
+            <input type="hidden" id="officeBranchInput" name="cabang" value="6281146601090" />
+            <input type="hidden" id="officeNameInput" name="kantor" value="Kantor Makassar" />
+
+            <!-- Input Vertikal 1 Kolom -->
+            <div class="consult-section">
+              <div class="form-field">
+                <label for="nama" class="form-label">Nama <span class="req">*</span></label>
+                <input type="text" id="nama" name="nama" class="form-input" placeholder="Masukkan nama lengkap Anda"
+                  autocomplete="name" required />
+              </div>
+
+              <div class="form-field">
+                <label for="wilayah" class="form-label">Kecamatan / Wilayah <span class="req">*</span></label>
+                <input type="text" id="wilayah" name="wilayah" class="form-input"
+                  placeholder="Contoh: Panakkukang, Makassar" required />
+              </div>
+
+              <div class="form-field">
+                <label for="whatsapp" class="form-label">No. WhatsApp <span class="req">*</span></label>
+                <input type="tel" id="whatsapp" name="whatsapp" class="form-input" placeholder="Contoh: 0812-3456-7890"
+                  autocomplete="tel" required />
+              </div>
+
+              <div class="form-field">
+                <label for="kebutuhan" class="form-label">Kebutuhan Desain Interior <span class="req">*</span></label>
+                <textarea id="kebutuhan" name="kebutuhan" class="form-textarea" rows="4"
+                  placeholder="Tuliskan deskripsi kebutuhan desain interior Anda (Kitchen Set, Ruang Tamu, Kamar Tidur, backdrop TV, custom furniture, dll.)..."
+                  required></textarea>
+              </div>
+            </div>
+
+            <!-- Radio 2 Kolom: Ukuran Ruangan / Lahan -->
+            <fieldset class="consult-fieldset">
+              <legend class="consult-legend">Ukuran Ruangan / Lahan <span class="req">*</span></legend>
+              <div class="radio-grid">
+                <label class="radio-card">
+                  <input type="radio" name="ukuran" value="< 20 m² (1 Ruangan)" required />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">&lt; 20 m² (1 Ruangan)</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="ukuran" value="20 – 50 m² (2–3 Ruangan)" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">20 – 50 m² (2–3 Ruangan)</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="ukuran" value="50 – 100 m² (Menengah)" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">50 – 100 m² (Menengah)</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="ukuran" value="> 100 m² / Perlu Survey" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">&gt; 100 m² / Perlu Survey</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Radio 2 Kolom: Gaya Desain Interior (6 Pilihan) -->
+            <fieldset class="consult-fieldset">
+              <legend class="consult-legend">Gaya Desain Interior <span class="req">*</span></legend>
+              <div class="radio-grid">
+                <label class="radio-card">
+                  <input type="radio" name="gaya" value="Modern Minimalis" required />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Modern Minimalis</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="gaya" value="Modern Luxury" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Modern Luxury</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="gaya" value="American Classic" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">American Classic</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="gaya" value="Japandi / Warm Natural" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Japandi / Warm Natural</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="gaya" value="Kontemporer" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Kontemporer</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="gaya" value="Custom / Diskusi Tim" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Custom / Diskusi Tim</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Radio 2 Kolom: Jenis Properti / Lantai -->
+            <fieldset class="consult-fieldset">
+              <legend class="consult-legend">Jenis Properti / Lantai <span class="req">*</span></legend>
+              <div class="radio-grid">
+                <label class="radio-card">
+                  <input type="radio" name="properti" value="Rumah — 1 Lantai" required />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Rumah — 1 Lantai</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="properti" value="Rumah — 2 Lantai / Lebih" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Rumah — 2 Lantai / Lebih</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="properti" value="Apartemen / Kondominium" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Apartemen / Kondominium</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="properti" value="Kantor / Ruko / Komersial" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Kantor / Ruko / Komersial</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Radio 2 Kolom: Estimasi Budget -->
+            <fieldset class="consult-fieldset">
+              <legend class="consult-legend">Estimasi Budget <span class="req">*</span></legend>
+              <div class="radio-grid">
+                <label class="radio-card">
+                  <input type="radio" name="budget" value="< Rp 50 Juta" required />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">&lt; Rp 50 Juta</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="budget" value="Rp 50 – 100 Juta" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Rp 50 – 100 Juta</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="budget" value="Rp 100 – 250 Juta" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Rp 100 – 250 Juta</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="budget" value="> Rp 250 Juta / Diskusi" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">&gt; Rp 250 Juta / Diskusi</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Radio 2 Kolom: Media Konsultasi -->
+            <fieldset class="consult-fieldset">
+              <legend class="consult-legend">Media Konsultasi <span class="req">*</span></legend>
+              <div class="radio-grid">
+                <label class="radio-card">
+                  <input type="radio" name="media" value="Chat WhatsApp" required />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Chat WhatsApp</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="media" value="Telepon / Video Call" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Telepon / Video Call</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="media" value="Kunjungan ke Kantor" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Kunjungan ke Kantor</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="media" value="Survey Langsung Lokasi" />
+                  <span class="radio-card__box">
+                    <span class="radio-card__dot" aria-hidden="true"></span>
+                    <span class="radio-card__text">Survey Langsung Lokasi</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <p class="consult-feedback" id="consultFeedback" role="alert" hidden></p>
+
+            <div class="consult-actions">
+              <button type="submit" class="btn btn--gold-arrow consult-submit">
+                <span>Submit</span>
+                <img src="assets/icons/arrow-btn-white.svg" alt="" class="btn__arrow" width="35" height="35" />
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER (DARK BG + 4 KOLOM) ======================== -->
+  <footer class="footer" id="contact">
+    <div class="footer__bg" aria-hidden="true">
+      <img src="assets/images/footer-bg.webp" alt="" loading="lazy" decoding="async" />
+      <div class="footer__overlay"></div>
+    </div>
+
+    <img
+      src="assets/images/decor-16.png"
+      alt=""
+      class="footer__decor"
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <div class="footer__container">
+      <h2 class="footer__headline">
+        Dapatkan Inspirasi <span class="text-gold-light">#Nyamandirumah</span> Anda
+      </h2>
+
+      <div class="footer__grid">
+        <div class="footer__col footer__col--brand">
+          <a href="index.html" class="footer__brand-link" aria-label="Sembilan Puluh Interior">
+            <img
+              src="assets/images/logo-footer.png"
+              alt="Sembilan Puluh Interior"
+              class="footer__logo"
+              width="250"
+              height="48"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <p class="footer__tagline">Spesialis Interior Rumah</p>
+          <p class="footer__desc">
+            Tumbuh dari semangat untuk menghadirkan Desain yang Berkarakter, Fungsional, dan penuh cerita.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">LOKASI STUDIO</h3>
+          <address class="footer__list footer__address">
+            <p>Jl. Ahmad Yani, No. 1 Makassar</p>
+            <p>Jl. Antero Hamra Kompleks Ruko River, Kendari</p>
+          </address>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">KONTAK</h3>
+          <div class="footer__list">
+            <a href="mailto:90interior@gmail.com">90interior@gmail.com</a>
+            <a href="https://wa.me/6281146601090" target="_blank" rel="noopener noreferrer">
+              Admin Makassar (+62 811-4660-1090)
+            </a>
+            <a href="https://wa.me/628114588090" target="_blank" rel="noopener noreferrer">
+              Admin Kendari (+62 811-4588-090)
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">SOSIAL MEDIA</h3>
+          <div class="footer__list">
+            <a
+              href="https://instagram.com/sembilanpuluhinterior"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer__social-link"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+              <span>@sembilanpuluhinterior</span>
+            </a>
+            <a
+              href="https://wa.me/6281146601090"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer__social-link"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>WhatsApp Official</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© Copyright 2026 Sembilan Puluh Interior. All rights reserved.</p>
+        <nav class="footer__nav" aria-label="Navigasi Footer">
+          <a href="index.html">Beranda</a>
+          <a href="index.html#layanan">Layanan</a>
+          <a href="index.html#about">Tentang</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="konsultasi.html">Konsultasi</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
