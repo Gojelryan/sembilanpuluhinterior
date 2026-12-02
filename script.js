@@ -66,8 +66,8 @@
     tl.from(".hero__title .hero-char", {
       yPercent: 115,
       opacity: 0,
-      duration: 0.9,
-      stagger: 0.032,
+      duration: 0.8,
+      stagger: 0.022,
       ease: "power4.out",
       clearProps: "transform,opacity",
     })
@@ -725,20 +725,20 @@
     makassar: {
       name: "Kantor Makassar",
       label: "KETERANGAN LOKASI — KANTOR MAKASSAR",
-      address: "Jl. Ahmad Yani, No. 1 Makassar",
+      address: "Jl. Pengayoman Komp. Akik Hijau Blok C No. 7, Kota Makassar",
       mapEmbed:
-        "https://maps.google.com/maps?q=Jl.%20Ahmad%20Yani%20No.%201%20Makassar&t=&z=16&ie=UTF8&iwloc=&output=embed",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Ahmad+Yani+No.+1+Makassar",
+        "https://maps.google.com/maps?q=Jl.%20Pengayoman%20Komp.%20Akik%20Hijau%20Blok%20C%20No.%207%20Makassar&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Pengayoman+Komp.+Akik+Hijau+Blok+C+No.+7+Makassar",
       phoneDisplay: "Admin Makassar (+62 811-4660-1090)",
       waNumber: "6281146601090",
     },
     kendari: {
       name: "Kantor Kendari",
       label: "KETERANGAN LOKASI — KANTOR KENDARI",
-      address: "Jl. Antero Hamra Kompleks Ruko River, Kendari",
+      address: "Jl. Kompleks Ruko Citraland Blok F01 No. 006, Kota Kendari",
       mapEmbed:
-        "https://maps.google.com/maps?q=Jl.%20Antero%20Hamra%20Kompleks%20Ruko%20River%20Kendari&t=&z=16&ie=UTF8&iwloc=&output=embed",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Antero+Hamra+Kompleks+Ruko+River+Kendari",
+        "https://maps.google.com/maps?q=Kompleks%20Ruko%20Citraland%20Blok%20F01%20No.%20006%20Kendari&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Kompleks+Ruko+Citraland+Blok+F01+No.+006+Kendari",
       phoneDisplay: "Admin Kendari (+62 811-4588-090)",
       waNumber: "628114588090",
     },

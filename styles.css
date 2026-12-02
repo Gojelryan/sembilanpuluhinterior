@@ -441,25 +441,25 @@ ul {
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
-  padding: clamp(120px, 21vh, 220px) clamp(32px, 4.9vw, 94px) clamp(44px, 7.5vh, 76px) clamp(32px, 8.3vw, 152px);
+  padding: clamp(104px, 15vh, 172px) clamp(32px, 4.9vw, 94px) clamp(44px, 7.5vh, 76px) clamp(32px, 8.3vw, 152px);
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(28px, 4.2vh, 46px);
+  gap: clamp(24px, 3.6vh, 42px);
 }
 
 .hero__content {
-  max-width: min(100%, 1120px);
+  max-width: 100%;
 }
 
 .hero__title {
   color: var(--color-white);
-  font-size: clamp(44px, 7.4vw, 118px);
+  font-size: clamp(38px, 6vw, 92px);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.09;
   letter-spacing: -0.02em;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.16);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.25);
 }
 
 .hero-word {
@@ -2400,7 +2400,7 @@ ul {
   }
 
   .hero__title {
-    font-size: 40px;
+    font-size: 34px;
   }
 
   .hero-stat,
