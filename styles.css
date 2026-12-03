@@ -320,7 +320,7 @@ ul {
 }
 
 .navbar__logo {
-  height: 48px;
+  height: 42px;
   width: auto;
   object-fit: contain;
   transition: height 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
@@ -334,7 +334,7 @@ ul {
 }
 
 .navbar.is-scrolled .navbar__logo {
-  height: 36px;
+  height: 30px;
 }
 
 .navbar.is-scrolled .navbar__logo--light {
