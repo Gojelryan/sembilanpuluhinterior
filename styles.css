@@ -43,6 +43,16 @@ html {
   font-size: 16px;
 }
 
+html.has-smooth-scroll {
+  scroll-behavior: auto;
+}
+
+#smooth-content {
+  overflow: visible;
+  width: 100%;
+  will-change: transform;
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--color-ink);
@@ -2438,9 +2448,23 @@ ul {
   }
 
   .capabilities__grid,
-  .workflow__steps,
-  .gallery-grid {
+  .workflow__steps {
     grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .gallery-card {
+    border-radius: 16px;
+  }
+
+  .gallery-card__badge {
+    left: 10px;
+    bottom: 10px;
+    font-size: 11px;
   }
 
   .about__checks {

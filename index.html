@@ -26,48 +26,51 @@
 </head>
 
 <body>
-  <!-- ======================== HERO & NAVBAR ======================== -->
-  <header class="hero" id="home">
-    <div class="hero__bg" aria-hidden="true">
-      <img src="assets/images/hero-bg.webp" alt="" class="hero__bg-img" fetchpriority="high" decoding="async" />
-      <div class="hero__right-glow"></div>
+  <!-- ======================== NAVBAR (FIXED OUTSIDE SMOOTH WRAPPER) ======================== -->
+  <nav class="navbar" aria-label="Navigasi Utama">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="Sembilan Puluh Interior Beranda">
+        <img src="assets/logo/logo-sembilanpuluh-interior.png" alt="Sembilan Puluh Interior"
+          class="navbar__logo navbar__logo--light" height="42" />
+        <img src="assets/logo/logo-sembilanpuluh-interior-main.png" alt="" aria-hidden="true"
+          class="navbar__logo navbar__logo--dark" height="42" />
+      </a>
+
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="#home" class="navbar__link is-active">Beranda</a></li>
+        <li><a href="#layanan" class="navbar__link">Layanan</a></li>
+        <li><a href="#about" class="navbar__link">Tentang</a></li>
+        <li><a href="gallery.html" class="navbar__link">Gallery</a></li>
+        <li><a href="konsultasi.html" class="navbar__link">Konsultasi</a></li>
+        <li class="navbar__mobile-cta">
+          <a href="#contact" class="btn btn--gold-sm">Hubungi Kami</a>
+        </li>
+      </ul>
+
+      <a href="#contact" class="btn btn--gold-sm navbar__cta">Hubungi Kami</a>
+
+      <button type="button" class="navbar__toggle" id="navToggle" aria-label="Buka menu navigasi"
+        aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
+  </nav>
 
-    <div class="hero__corner-pattern" aria-hidden="true">
-      <img src="assets/icons/cap-build.png" alt="" />
-      <img src="assets/icons/cap-build.png" alt="" />
-    </div>
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <!-- ======================== HERO ======================== -->
+      <header class="hero" id="home">
+        <div class="hero__bg" aria-hidden="true">
+          <img src="assets/images/hero-bg.webp" alt="" class="hero__bg-img" fetchpriority="high" decoding="async" />
+          <div class="hero__right-glow"></div>
+        </div>
 
-    <nav class="navbar" aria-label="Navigasi Utama">
-      <div class="navbar__inner">
-        <a href="index.html" class="navbar__brand" aria-label="Sembilan Puluh Interior Beranda">
-          <img src="assets/logo/logo-sembilanpuluh-interior.png" alt="Sembilan Puluh Interior"
-            class="navbar__logo navbar__logo--light" height="42" />
-          <img src="assets/logo/logo-sembilanpuluh-interior-main.png" alt="" aria-hidden="true"
-            class="navbar__logo navbar__logo--dark" height="42" />
-        </a>
-
-        <ul class="navbar__links" id="navLinks">
-          <li><a href="#home" class="navbar__link is-active">Beranda</a></li>
-          <li><a href="#layanan" class="navbar__link">Layanan</a></li>
-          <li><a href="#about" class="navbar__link">Tentang</a></li>
-          <li><a href="gallery.html" class="navbar__link">Gallery</a></li>
-          <li><a href="konsultasi.html" class="navbar__link">Konsultasi</a></li>
-          <li class="navbar__mobile-cta">
-            <a href="#contact" class="btn btn--gold-sm">Hubungi Kami</a>
-          </li>
-        </ul>
-
-        <a href="#contact" class="btn btn--gold-sm navbar__cta">Hubungi Kami</a>
-
-        <button type="button" class="navbar__toggle" id="navToggle" aria-label="Buka menu navigasi"
-          aria-expanded="false" aria-controls="navLinks">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
+        <div class="hero__corner-pattern" aria-hidden="true">
+          <img src="assets/icons/cap-build.png" alt="" />
+          <img src="assets/icons/cap-build.png" alt="" />
+        </div>
 
     <div class="hero__container">
       <div class="hero__content">
@@ -96,7 +99,7 @@
           </div>
 
           <div class="hero-preview">
-            <img src="assets/images/hero-card.webp"
+            <img src="assets/images/hero-card.jpg"
               alt="Showcase desain kamar tidur dan lemari custom Sembilan Puluh Interior" loading="eager" />
           </div>
         </div>
@@ -579,6 +582,8 @@
       </div>
     </div>
   </footer>
+    </div>
+  </div>
 
   <!-- ======================== GALLERY LIGHTBOX MODAL ======================== -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto portofolio" hidden>
@@ -593,8 +598,9 @@
       aria-label="Foto berikutnya">&#8250;</button>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollSmoother.min.js"></script>
   <script src="script.js"></script>
 </body>
 

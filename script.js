@@ -23,10 +23,68 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasScrollTrigger =
     typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+  const hasScrollSmoother =
+    hasScrollTrigger && typeof window.ScrollSmoother !== "undefined";
+
+  let smoother = null;
 
   if (hasScrollTrigger) {
-    window.gsap.registerPlugin(window.ScrollTrigger);
+    if (hasScrollSmoother) {
+      window.gsap.registerPlugin(window.ScrollTrigger, window.ScrollSmoother);
+    } else {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+    }
     window.ScrollTrigger.config({ ignoreMobileResize: true });
+  }
+
+  /* GSAP ScrollSmoother: buttery-smooth inertial scroll across all pages */
+  if (
+    hasScrollSmoother &&
+    !prefersReducedMotion &&
+    document.getElementById("smooth-wrapper") &&
+    document.getElementById("smooth-content")
+  ) {
+    document.documentElement.classList.add("has-smooth-scroll");
+    smoother = window.ScrollSmoother.create({
+      wrapper: "#smooth-wrapper",
+      content: "#smooth-content",
+      smooth: 1.25,
+      smoothTouch: 0.1,
+      effects: true,
+    });
+
+    /* Smooth anchor navigation (#home, #layanan, #about, #contact, dll.) */
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        event.preventDefault();
+        if (href === "#home") {
+          smoother.scrollTo(0, true);
+        } else {
+          smoother.scrollTo(target, true, "top top");
+        }
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, "", href);
+        }
+      });
+    });
+
+    window.addEventListener("load", () => {
+      window.ScrollTrigger.refresh();
+      if (window.location.hash) {
+        const hashTarget = document.querySelector(window.location.hash);
+        if (hashTarget) {
+          smoother.scrollTo(hashTarget, true, "top top");
+        }
+      }
+    });
+  } else if (hasScrollTrigger) {
+    window.addEventListener("load", () => {
+      window.ScrollTrigger.refresh();
+    });
   }
 
   if (heroTitle && typeof window.gsap !== "undefined" && !prefersReducedMotion) {
@@ -346,10 +404,10 @@
     if (wfDecor) {
       window.gsap.fromTo(
         wfDecor,
-        { y: 44, rotation: -4 },
+        { y: 44, force3D: true },
         {
           y: -44,
-          rotation: 4,
+          force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: workflowSection,
@@ -463,7 +521,8 @@
   const navbar = document.querySelector(".navbar");
   const handleScroll = () => {
     if (!navbar) return;
-    navbar.classList.toggle("is-scrolled", window.scrollY > 10);
+    const scrollTop = smoother ? smoother.scrollTop() : window.scrollY;
+    navbar.classList.toggle("is-scrolled", scrollTop > 10);
   };
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
@@ -532,12 +591,14 @@
     renderLightboxSlide();
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
+    if (smoother) smoother.paused(true);
   };
 
   const closeLightbox = () => {
     if (!lightbox) return;
     lightbox.hidden = true;
     document.body.style.overflow = "";
+    if (smoother) smoother.paused(false);
   };
 
   const stepLightbox = (delta) => {
@@ -693,6 +754,9 @@
       });
 
       galleryGrid.appendChild(fragment);
+      if (hasScrollTrigger) {
+        window.ScrollTrigger.refresh();
+      }
     };
 
     galleryTabs.forEach((tab) => {
