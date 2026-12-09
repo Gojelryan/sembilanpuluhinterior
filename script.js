@@ -500,6 +500,172 @@
     });
   }
 
+  /* Area Interior (#area-interior): Center-Out Bloom (once: true) + Subtle Magnetic Hover */
+  const areasSection = document.getElementById("area-interior");
+  if (areasSection && hasScrollTrigger && !prefersReducedMotion) {
+    const areasHead = areasSection.querySelectorAll(".areas__title, .areas__subtitle");
+    const areaItems = Array.from(areasSection.querySelectorAll(".area-item"));
+    const areaCircles = areasSection.querySelectorAll(".area-item__circle");
+    const areaLabels = areasSection.querySelectorAll(".area-item__label");
+    const areasActions = areasSection.querySelectorAll(".areas__actions > *");
+
+    const areasMm = window.gsap.matchMedia();
+
+    areasMm.add("(min-width: 861px)", () => {
+      const areasTl = window.gsap.timeline({
+        scrollTrigger: {
+          trigger: areasSection,
+          start: "top 80%",
+          once: true,
+        },
+      });
+
+      if (areasHead.length > 0) {
+        areasTl.from(areasHead, {
+          y: 28,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
+
+      if (areaCircles.length > 0) {
+        areasTl.from(
+          areaCircles,
+          {
+            scale: 0.65,
+            y: 20,
+            opacity: 0,
+            duration: 0.65,
+            stagger: { each: 0.08, from: "center" },
+            ease: "back.out(1.6)",
+            clearProps: "transform,opacity",
+          },
+          "-=0.35"
+        );
+      }
+
+      if (areaLabels.length > 0) {
+        areasTl.from(
+          areaLabels,
+          {
+            y: 12,
+            opacity: 0,
+            duration: 0.45,
+            stagger: { each: 0.08, from: "center" },
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+          },
+          "-=0.45"
+        );
+      }
+
+      if (areasActions.length > 0) {
+        areasTl.from(
+          areasActions,
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+          "-=0.25"
+        );
+      }
+
+      /* Subtle magnetic hover pada lingkaran ikon (desktop pointer) */
+      const cleanups = [];
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        areaItems.forEach((item) => {
+          const circle = item.querySelector(".area-item__circle");
+          if (!circle) return;
+          const xTo = window.gsap.quickTo(circle, "x", { duration: 0.35, ease: "power3.out" });
+          const yTo = window.gsap.quickTo(circle, "y", { duration: 0.35, ease: "power3.out" });
+
+          const onMove = (event) => {
+            const rect = circle.getBoundingClientRect();
+            const relX = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+            const relY = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+            xTo(Math.max(-1, Math.min(1, relX)) * 8);
+            yTo(Math.max(-1, Math.min(1, relY)) * 8);
+          };
+
+          const onLeave = () => {
+            xTo(0);
+            yTo(0);
+          };
+
+          item.addEventListener("mousemove", onMove);
+          item.addEventListener("mouseleave", onLeave);
+          cleanups.push(() => {
+            item.removeEventListener("mousemove", onMove);
+            item.removeEventListener("mouseleave", onLeave);
+          });
+        });
+      }
+
+      return () => {
+        cleanups.forEach((fn) => fn());
+      };
+    });
+
+    areasMm.add("(max-width: 860px)", () => {
+      const mobileTl = window.gsap.timeline({
+        scrollTrigger: {
+          trigger: areasSection,
+          start: "top 85%",
+          once: true,
+        },
+      });
+
+      if (areasHead.length > 0) {
+        mobileTl.from(areasHead, {
+          y: 22,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
+
+      if (areaItems.length > 0) {
+        mobileTl.from(
+          areaItems,
+          {
+            y: 24,
+            scale: 0.9,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+          "-=0.25"
+        );
+      }
+
+      if (areasActions.length > 0) {
+        mobileTl.from(
+          areasActions,
+          {
+            y: 16,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+          "-=0.2"
+        );
+      }
+    });
+  }
+
   /* Hero stat counter animation (+0 -> +500, smooth & tidak terlalu cepat) */
   const counterElements = document.querySelectorAll("[data-count-to]");
   if (counterElements.length > 0) {
