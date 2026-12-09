@@ -27,6 +27,12 @@
     hasScrollTrigger && typeof window.ScrollSmoother !== "undefined";
 
   let smoother = null;
+  const navbar = document.querySelector(".navbar");
+  const handleScroll = () => {
+    if (!navbar) return;
+    const scrollTop = smoother ? smoother.scrollTop() : window.scrollY;
+    navbar.classList.toggle("is-scrolled", scrollTop > 10);
+  };
 
   if (hasScrollTrigger) {
     if (hasScrollSmoother) {
@@ -51,6 +57,8 @@
       smooth: 1.25,
       smoothTouch: 0.1,
       effects: true,
+      onUpdate: handleScroll,
+      onStop: handleScroll,
     });
 
     /* Smooth anchor navigation (#home, #layanan, #about, #contact, dll.) */
@@ -518,12 +526,6 @@
   }
 
   /* Sticky navbar scroll state: transparan di top view, floating pill putih saat tidak top view */
-  const navbar = document.querySelector(".navbar");
-  const handleScroll = () => {
-    if (!navbar) return;
-    const scrollTop = smoother ? smoother.scrollTop() : window.scrollY;
-    navbar.classList.toggle("is-scrolled", scrollTop > 10);
-  };
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
 
