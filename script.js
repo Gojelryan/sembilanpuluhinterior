@@ -398,6 +398,45 @@
         0.7
       );
     }
+
+    const aboutStory = aboutSection.querySelector(".about__story");
+    if (aboutStory) {
+      const aboutMetrics = aboutStory.querySelectorAll(".about__metric");
+      const aboutPillars = aboutStory.querySelectorAll(".about__pillar-card");
+      const storyTl = window.gsap.timeline({
+        scrollTrigger: {
+          trigger: aboutStory,
+          start: "top 86%",
+          once: true,
+        },
+      });
+
+      if (aboutMetrics.length > 0) {
+        storyTl.from(aboutMetrics, {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
+
+      if (aboutPillars.length > 0) {
+        storyTl.from(
+          aboutPillars,
+          {
+            y: 28,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+          "-=0.25"
+        );
+      }
+    }
   }
 
   /* Alur Kerja (#alur-kerja): Scrubbed Staircase Formation (Tangga Terbentuk Mengikuti Scroll) */
